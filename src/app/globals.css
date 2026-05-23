@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f6f2ea;
+  --foreground: #0b1220;
+  --surface: #ffffff;
+  --surface-2: #f1f4f8;
+  --brand: #0f766e;
+  --brand-strong: #0b5d57;
+  --accent: #f97316;
+  --muted: #5b6472;
+  --ring: #22c3a6;
+  --shadow: rgba(15, 23, 42, 0.12);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+}
+
+.page-shell {
+  background-image:
+    radial-gradient(900px 500px at 10% -5%, rgba(15, 118, 110, 0.18), transparent 60%),
+    radial-gradient(800px 500px at 85% 5%, rgba(249, 115, 22, 0.18), transparent 60%),
+    linear-gradient(180deg, #f6f2ea 0%, #f9fafb 60%, #f6f2ea 100%);
+  background-attachment: fixed;
+}
+
+.surface-card {
+  background: var(--surface);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 18px 45px -30px var(--shadow);
+}
+
+.surface-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 24px 55px -28px var(--shadow);
+}
+
+.section-title {
+  font-family: var(--font-display);
+}
+
+.pill {
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.75);
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.float-slow {
+  animation: float-slow 8s ease-in-out infinite;
+}
+
+.fade-up {
+  animation: fade-up 0.7s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-slow,
+  .fade-up {
+    animation: none;
+  }
+}
